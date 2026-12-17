@@ -7,6 +7,13 @@ format:
     toc: true
   pdf:
     output-file: galos_coppock_2023_report.pdf
+    # Long file names in inline code have no break points, so they ran past the margin:
+    # allow a line break after every underscore, and let URLs break anywhere.
+    include-in-header:
+      text: |
+        \usepackage{xurl}
+        \let\oldunderscore\_
+        \renewcommand{\_}{\oldunderscore\allowbreak}
     toc: true
     toc-depth: 2
     number-sections: true

@@ -702,13 +702,13 @@ nowhere as files and cannot be diffed between runs.
 
 | Item      | Value                  |
 |:----------|:-----------------------|
-| R version | 4.6.2                  |
+| R version | 4.6.1                  |
 | Platform  | aarch64-apple-darwin23 |
 
 | Package      | Version |
 |:-------------|:--------|
 | tidyverse    | 2.0.0   |
-| metafor      | 5.2.1   |
+| metafor      | 5.0.1   |
 | broom        | 1.0.13  |
 | scales       | 1.4.0   |
 | rsample      | 1.3.2   |
