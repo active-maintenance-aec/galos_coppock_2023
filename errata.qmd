@@ -515,7 +515,33 @@ entries <- tribble(
     "edition does not hold that paper, so there is no token it can set in place of either. The ",
     "other quantities in the sentence, 1982 resumes and 991 openings, agree with the deposit. ",
     "The year dates one study's fieldwork and enters no estimate, so no conclusion changes."),
-  "", NA_character_
+  "", NA_character_,
+
+  # Entries 20 and 21 were added 2026-12-18, after the note was public, so they take the next
+  # free numbers rather than renumbering the block they belong to.
+  20, "bibliographic", "reference_audit", "brief",
+  "Reference 33 credits a Pew report to the wrong author and dates it a year late",
+  "p. 9, refs, and app. p. 49, refs",
+  "33. [[T. Mitchell]], A century after women gained the right to vote, majority of Americans see work to do on gender equality, Pew Research Center ([[2021]]).",
+  "33. [[J. M. Horowitz, R. Igielnik]], A century after women gained the right to vote, majority of Americans see work to do on gender equality, Pew Research Center ([[2020]]).",
+  paste("The report's own page at pewresearch.org names its authors as Juliana Menasce Horowitz",
+        "and Ruth Igielnik and is dated July 7, 2020. The article's text gives the right year",
+        "where it cites the report: \"A 2020 Pew Research poll (33)\" (p. 3). The supplementary",
+        "materials reprint the entry with the same author and year, so it is corrected in both",
+        "places."),
+  "",
+  NA_character_,
+
+  21, "bibliographic", "reference_audit", "brief",
+  "Reference 53 drops the last letter of \"persists\" from a title",
+  "p. 10, refs, and app. p. 51, refs",
+  "In some professions, women have become well represented, yet gender bias [[persist]]---Perpetuated by those who think it is not happening.",
+  "In some professions, women have become well represented, yet gender bias [[persists]]---Perpetuated by those who think it is not happening.",
+  paste("The article's first page (doi 10.1126/sciadv.aba7814) prints \"persists\". The",
+        "supplementary materials reprint the entry with the same error, so it is corrected in",
+        "both places."),
+  "",
+  NA_character_
 ) |>
   mutate(across(c(title, published, corrected, note, claim_ids, corrected_values), as.character))
 
@@ -610,9 +636,9 @@ emit_entry <- function(n) {
 }
 ```
 
-This note lists `r number_word(sum(entries$form != "note"))` corrections to "Gender composition predicts gender bias: A meta-reanalysis of hiring discrimination audit experiments," published in *Science Advances* 9, eade7979, doi [10.1126/sciadv.ade7979](https://doi.org/10.1126/sciadv.ade7979): three misstated numbers, one dropped significance marker, one cross-reference to a figure that does not exist, two reference-list entries with an author's name broken, one figure that shows imputed categories as though they had been coded, one supplementary figure that prints an estimate clipped short of its own value, two more reference-list entries, one in each of the two places this paper sets its reference list, and one page range that ends a page early in both. It also carries `r number_word(sum(entries$form == "note"))` entries of a second kind, which quote a passage and propose no change to it: four strings the deposited data supply to the supplement's figures and tables, one misabbreviated journal name this paper sets identically in both printings of its reference list, one sentence whose count of papers the paper's own PRISMA diagram does not bear out, and one year the introduction and the abstract give differently. **No correction and no note here changes a conclusion of the paper.** The gender gradient, the estimates in Tables 1 and 2, and every study-level effect in the supplementary materials are unaffected.
+This note lists `r number_word(sum(entries$form != "note"))` corrections to "Gender composition predicts gender bias: A meta-reanalysis of hiring discrimination audit experiments," published in *Science Advances* 9, eade7979, doi [10.1126/sciadv.ade7979](https://doi.org/10.1126/sciadv.ade7979): three misstated numbers, one dropped significance marker, one cross-reference to a figure that does not exist, two reference-list entries with an author's name broken, one figure that shows imputed categories as though they had been coded, one supplementary figure that prints an estimate clipped short of its own value, two more reference-list entries, one in each of the two places this paper sets its reference list, and three that are wrong in both: a page range that ends a page early, a report credited to the wrong author and year, and a title missing a letter. It also carries `r number_word(sum(entries$form == "note"))` entries of a second kind, which quote a passage and propose no change to it: four strings the deposited data supply to the supplement's figures and tables, one misabbreviated journal name this paper sets identically in both printings of its reference list, one sentence whose count of papers the paper's own PRISMA diagram does not bear out, and one year the introduction and the abstract give differently. **No correction and no note here changes a conclusion of the paper.** The gender gradient, the estimates in Tables 1 and 2, and every study-level effect in the supplementary materials are unaffected.
 
-Every number in a corrected sentence below is computed from the deposited replication archive ([10.7910/DVN/5MCRNY](https://doi.org/10.7910/DVN/5MCRNY)) at the time this document is rendered, including the numbers that were not wrong. All but one of the `r number_word(sum(entries$class == "bibliographic"))` reference-list entries are verified instead against the authoritative record at Crossref, named in each entry. The exception, entry 15, is a number that has lost its period, which no external record speaks to: it is verified against the other 127 entries of the list it sits in and against the article's own printing of the same reference. The code and output supporting each correction are at [github.com/active-maintenance-aec/galos_coppock_2023](https://github.com/active-maintenance-aec/galos_coppock_2023).
+Every number in a corrected sentence below is computed from the deposited replication archive ([10.7910/DVN/5MCRNY](https://doi.org/10.7910/DVN/5MCRNY)) at the time this document is rendered, including the numbers that were not wrong. All but three of the `r number_word(sum(entries$class == "bibliographic"))` reference-list entries are verified instead against the authoritative record at Crossref, named in each entry. Entries 20 and 21 are verified against the cited work's own page. The last exception, entry 15, is a number that has lost its period, which no external record speaks to: it is verified against the other 127 entries of the list it sits in and against the article's own printing of the same reference. The code and output supporting each correction are at [github.com/active-maintenance-aec/galos_coppock_2023](https://github.com/active-maintenance-aec/galos_coppock_2023).
 
 **Bold marks the corrected token in each corrected sentence.** Entries 4 and 6 correct a figure and a table rather than a sentence, so each is named in the entry and shown in a reprint of the float, which is otherwise identical to the published one. Entry 4's corrected sentence is the figure's own caption, which has to change with it: the caption is the figure's only key, and the published one describes three colors where the corrected figure draws four. Percentage-point quantities are given at the precision the article itself uses for them, which in the Results sentence corrected below is two decimal places. Rounding that sentence to one decimal would erase the correction it needs, since the published and corrected figures differ by a hundredth of a point.
 
@@ -738,6 +764,12 @@ Entry 17 is of a third kind. Both printings set it the same way, so the second p
 
 ```{r entry-17, results="asis"}
 emit_entry(17)
+```
+
+Entries 20 and 21 are also set the same way in both printings. They were found by comparing the printed references with the cited works' records.
+
+```{r entries-20-21, results="asis"}
+walk(c(20, 21), emit_entry)
 ```
 
 ```{r emit-spine}

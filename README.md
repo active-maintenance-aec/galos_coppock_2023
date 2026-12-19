@@ -294,16 +294,16 @@ prints 0.54.
 
 # Errata
 
-Twelve things in the published article do not survive the comparison:
-seven statements and figures checked against the deposit, and five
-reference-list entries checked against Crossref or against the list’s
-second printing in the supplementary materials. They are collected in
-`galos_coppock_2023_errata.pdf` at the root of this repository, which
-renders from `errata.qmd` and computes every corrected number from
-`maintained/output/` at the time it is rendered. The note also carries
-seven passages this edition reprints unchanged, each quoted with the
-reason it is not corrected. **None of them changes a conclusion of the
-paper.**
+Fourteen things in the published article do not survive the comparison:
+seven statements and figures checked against the deposit, and seven
+reference-list entries checked against Crossref, the cited work’s own
+page, or the list’s second printing in the supplementary materials. They
+are collected in `galos_coppock_2023_errata.pdf` at the root of this
+repository, which renders from `errata.qmd` and computes every corrected
+number from `maintained/output/` at the time it is rendered. The note
+also carries seven passages this edition reprints unchanged, each quoted
+with the reason it is not corrected. **None of them changes a conclusion
+of the paper.**
 
 | Correction | Evidence |
 |:---|:---|
@@ -319,13 +319,15 @@ paper.**
 | Reference 9 separates two coauthors with a semicolon | The entry names three coauthors and separates the first two with a semicolon and the second two with a comma, so it is inconsistent with itself before it is compared with anything. Crossref, doi 10.2307/2946676: David Neumark, Roy J. Bank and Kyle D. Van Nort are three authors of one article, Q. J. Econ. 111, 915-941 (1996). Every one of the other 127 entries in this list separates its authors with commas, and the supplementary materials set this same reference with a comma. The defect is specific to the article’s printing of it. |
 | Reference 71 in the supplementary materials drops the period after its number | Every other entry in both printings of this list numbers itself with a digit and a period, and the article’s own printing of this same reference has one. Read off the line boxes of supplementary p. 53, reference 71 begins at the item edge x0 = 0.088 like its neighbours and its number is followed by a space rather than a period. It is the only one of the 128 that is, which is what makes it a slip rather than a convention. |
 | Reference 83’s page range ends one page early, in both printings of the list | Crossref, doi 10.1086/511799: Shelley J. Correll, Stephen Benard and In Paik, “Getting a Job: Is There a Motherhood Penalty?”, American Journal of Sociology 112, 1297-1339 (2007). The supplementary materials reprint the entry with the same range, so it is corrected in both places. |
+| Reference 33 credits a Pew report to the wrong author and dates it a year late | The report’s own page at pewresearch.org names its authors as Juliana Menasce Horowitz and Ruth Igielnik and is dated July 7, 2020. The article’s text gives the right year where it cites the report: “A 2020 Pew Research poll (33)” (p. 3). The supplementary materials reprint the entry with the same author and year, so it is corrected in both places. |
+| Reference 53 drops the last letter of “persists” from a title | The article’s first page (doi 10.1126/sciadv.aba7814) prints “persists”. The supplementary materials reprint the entry with the same error, so it is corrected in both places. |
 
-The twelve corrections, in the order the errata note gives them. Both
+The fourteen corrections, in the order the errata note gives them. Both
 columns are read from the errata spine.
 
-Three of the twelve are contradictions between two parts of the article:
-the abstract against the paper’s own evidence map, table S2.1 against
-the study panels, and the PRISMA cross-reference against the
+Three of the fourteen are contradictions between two parts of the
+article: the abstract against the paper’s own evidence map, table S2.1
+against the study panels, and the PRISMA cross-reference against the
 supplement’s own figure numbering. Two more are a dropped typesetting
 marker and a truncation, both of which the deposited code itself gets
 right. Two are figures: Figure 4 colors imputed categories as though
@@ -334,7 +336,9 @@ its own value. The rest are reference-list entries, which the deposit
 cannot speak to at all: one author’s compound surname reduced to an
 initial, two surnames beginning “Mc” broken in a single entry, two
 defects found by diffing the article’s printing of the list against the
-supplement’s, and a page range that ends a page early in both.
+supplement’s, a page range that ends a page early in both, a Pew report
+credited to the wrong author and year in both, and a title missing a
+letter in both.
 
 This is separate from the question of whether the maintained rewrite
 corrected anything in the deposited code. It did not: the rewrite makes
